@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analysis Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <h2>Resume Score</h2>
+    <h3 class="score">{{ score }}/100</h3>
+
+    <h2>Predicted Job Role</h2>
+    <h3>{{ job_role }}</h3>
+
+    <h2>Detected Skills</h2>
+
+    <ul>
+        {% for skill in skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Missing Skills</h2>
+
+    <ul>
+        {% for skill in missing_skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Resume Text</h2>
+
+    <pre>{{ text }}</pre>
+
+    <br><br>
+
+    <a href="/">
+        <button>Analyze Another Resume</button>
+    </a>
+
+</div>
+
+</body>
+</html>
